@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خذ حاجتك واترك الباقي</title>
+<meta name="claude:search" content="موقع تعريفي عربي لمشروع توعوي عن ترشيد استهلاك مياه الشرب المعبأة بعنوان خذ حاجتك واترك الباقي، بالتعاون مع مياه نوفا. يتصفح الزائر فكرة المشروع ومحوريه، ويختار موقفه ليعرف حجم القارورة المناسب، ويقرأ نصائح الماء المتبقي ورحلة القارورة وأرقام الاستبيان وصور المنشورات. تصميم أزرق وأخضر بقارورة ماء متحركة، يشبه صفحة هبوط لمبادرة بيئية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a bright, friendly student initiative website, calm water feeling
+   IDEA the page behaves like a water bottle label: a level line that fills section by section
+   PICTURE a large illustrated bottle with a moving water surface, project logo on its label
+   COLOUR Nova blue #1D4499 dominant, deep #0E2A66 bands, sky #96D7F5 support, leaf green #4C9E38 accent
+   TYPE Cairo 900 titles + Tajawal text
+   LAYOUT laptop: title band with bottle beside it on a full-bleed blue field; phone: title, bottle, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a3d);--soft:light-dark(#EAF5FC,#0c2552);--ink:light-dark(#0E2A66,#e8f2ff);--muted:light-dark(#3f4f74,#b5c7e6);--blue:#1D4499;--deep:#0E2A66;--sky:#96D7F5;--green:#4C9E38;--leaf:light-dark(#2F7A22,#8fd27a);--line:light-dark(#cfe3f3,#1c3a73);--card:light-dark(#ffffff,#0f2a5c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 'Tajawal',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cairo','Tajawal',sans-serif;font-weight:900;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:22px;font-weight:800}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(48px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{font-size:19px;color:var(--muted);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 26px;border-radius:40px;font-weight:800;text-decoration:none;font-size:17px;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn:focus-visible,.chip:focus-visible,.nav a:focus-visible,.gbtn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.btn.g{background:var(--green);color:#fff}
+.btn.o{border-color:#fff;color:#fff}
+.btn.g:hover{background:#3e8a2d}
+.btn.o:hover{background:#ffffff1f}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px)}
+.nav .brand{display:flex;align-items:center;gap:10px;font-family:Cairo;font-weight:900;font-size:18px;text-decoration:none;white-space:nowrap}
+.nav .brand img{height:40px}
+.nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
+.nav .links a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:20px;color:var(--muted)}
+.nav .links a:hover{background:var(--soft);color:var(--ink)}
+/* hero */
+.hero{background:radial-gradient(ellipse at 20% 0%,#2f63c9 0%,#1D4499 45%,#0E2A66 100%);color:#fff;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:1.1}
+.hero h1 span{display:block;color:var(--sky)}
+.hero .sub{font-size:20px;margin-top:18px;color:#dcecff;max-width:34ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.partners{display:flex;align-items:center;gap:18px;margin-top:34px;flex-wrap:wrap}
+.partners .pl{background:#fff;border-radius:16px;padding:8px 14px;display:flex;align-items:center}
+.partners img{height:58px}
+.partners small{font-size:15px;color:#cfe0ff;line-height:1.5}
+.bottle{width:100%;max-width:380px;margin:0 auto;aspect-ratio:3/5}
+.bottle svg{width:100%;height:100%;overflow:visible}
+.wave{animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+@media (prefers-reduced-motion:reduce){.wave{animation:none}html{scroll-behavior:auto}}
+.wedge{display:block;width:100%;height:60px;margin-bottom:-1px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.idea{background:var(--soft);border-radius:28px;padding:32px;border:1px solid var(--line)}
+.idea q{display:block;font-family:Cairo;font-weight:900;font-size:clamp(24px,3vw,32px);color:var(--leaf);margin-top:14px;quotes:"«" "»"}
+.idea .yr{margin-top:18px;font-weight:800;color:var(--blue)}
+:root[data-theme=dark] .idea .yr{color:var(--sky)}
+/* axes */
+.axes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.ax{padding:clamp(40px,5vw,72px) max(5vw,16px);color:#fff}
+.ax.a{background:var(--blue)}
+.ax.b{background:#2F6E22}
+.ax .k{display:inline-block;background:#ffffff26;border-radius:20px;padding:4px 16px;font-weight:800;font-size:15px}
+.ax h2{margin-top:14px}
+.ax p{margin-top:12px;font-size:18px;max-width:40ch;color:#eef5ff}
+/* picker */
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:34px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chip{min-height:64px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 17px 'Tajawal',sans-serif;cursor:pointer;padding:10px 14px;text-align:right;display:flex;align-items:center;gap:12px}
+.chip svg{flex:none;width:30px;height:30px}
+.chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.res{background:var(--soft);border-radius:28px;padding:28px;border:1px solid var(--line);display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;min-height:250px}
+.res .fig2{height:200px;display:flex;align-items:flex-end;justify-content:center}
+.res .fig2 svg{height:100%;width:100%}
+.res b{display:block;font-family:Cairo;font-size:26px;font-weight:900;color:var(--blue)}
+:root[data-theme=dark] .res b{color:var(--sky)}
+.res p{margin-top:8px;color:var(--muted)}
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.tip svg{width:54px;height:54px;margin-bottom:12px}
+.tip p{color:var(--muted);margin-top:6px;font-size:16px}
+.better{margin-top:22px;background:var(--soft);border-radius:24px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;border:1px solid var(--line)}
+.better strong{font-family:Cairo;font-size:20px;color:var(--leaf)}
+.better span{font-weight:700}
+/* journey */
+.jr{background:var(--deep);color:#fff}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;position:relative}
+.route::before{content:"";position:absolute;top:44px;right:12%;left:12%;height:6px;border-radius:3px;background:linear-gradient(270deg,var(--sky),var(--green))}
+.st{text-align:center;padding:0 10px;position:relative}
+.st .dot{width:94px;height:94px;border-radius:50%;margin:0 auto;background:#fff;display:flex;align-items:center;justify-content:center;border:6px solid var(--sky)}
+.st:last-child .dot{border-color:var(--green)}
+.st .dot svg{width:48px;height:48px}
+.st h3{margin-top:16px}
+.st p{color:#cfe0ff;font-size:16px;margin-top:4px}
+.jr .end{margin-top:46px;background:#ffffff14;border-radius:24px;padding:24px 28px;font-size:19px;border:1px solid #ffffff26}
+.jr .end b{color:var(--sky)}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.num{border-radius:26px;padding:26px;background:var(--soft);border:1px solid var(--line)}
+.num .v{font-family:Cairo;font-weight:900;font-size:clamp(44px,6vw,64px);line-height:1.1;color:var(--blue);direction:ltr;text-align:right;white-space:nowrap}
+:root[data-theme=dark] .num .v{color:var(--sky)}
+.num .meter{height:12px;border-radius:6px;background:var(--line);margin:12px 0;overflow:hidden}
+.num .meter i{display:block;height:100%;background:var(--green);border-radius:6px}
+.num p{color:var(--muted);font-size:16px}
+.src{margin-top:14px;font-size:14px;color:var(--muted)}
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:30px;scrollbar-width:thin}
+.gal figure{flex:none;width:min(300px,76vw);margin:0;scroll-snap-align:start}
+.gal img{border-radius:18px;border:1px solid var(--line);aspect-ratio:4/5;object-fit:cover;width:100%}
+.gal figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.ghead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.gbtns{display:flex;gap:8px}
+.gbtn{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.mem{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;text-align:center}
+.mem .av{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(160deg,var(--sky),var(--blue));display:flex;align-items:center;justify-content:center;color:#fff;font-family:Cairo;font-weight:900;font-size:28px}
+.mem b{font-size:18px}
+/* follow */
+.follow{background:linear-gradient(120deg,#1D4499,#0E2A66);color:#fff;text-align:center}
+.follow h2{font-size:clamp(32px,5vw,54px)}
+.follow p{color:#dcecff;margin:14px auto 0;max-width:46ch;font-size:19px}
+.follow .handle{direction:ltr;unicode-bidi:isolate}
+.follow .btn{margin-top:26px}
+footer{background:#071a3d;color:#b9cbe8;padding:34px max(5vw,16px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer .logos{display:flex;gap:12px;align-items:center}
+footer .logos span{background:#fff;border-radius:12px;padding:6px 10px}
+footer .logos img{height:44px}
+@media (max-width:900px){.tips{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.hero .in,.about,.pick{grid-template-columns:minmax(0,1fr)}.bottle{max-width:210px}.axes{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);gap:22px}.route::before{top:0;bottom:0;right:44px;left:auto;width:6px;height:auto;background:linear-gradient(180deg,var(--sky),var(--green))}.st{display:grid;grid-template-columns:94px minmax(0,1fr);gap:16px;text-align:right;align-items:center;padding:0}.st .dot{margin:0}.st h3{margin-top:0}}
+@media (max-width:600px){.nav .brand span{display:none}.res{grid-template-columns:110px minmax(0,1fr);padding:20px}.res .fig2{height:160px}.chips{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chip{font-size:15px;padding:10px}.tips{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="أقسام الموقع">
+  <div class="in">
+    <a class="brand" href="#top"><img src="img/drop.webp" alt=""><span>خذ حاجتك واترك الباقي</span></a>
+    <div class="links">
+      <a href="#about">من نحن</a><a href="#axes">محورانا</a><a href="#size">اختر حجمك</a><a href="#left">الماء المتبقي</a><a href="#journey">رحلة القارورة</a><a href="#numbers">بالأرقام</a><a href="#posts">منشوراتنا</a><a href="#team">الفريق</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="band"><div class="in">
+    <div>
+      <h1>خذ حاجتك<span>واترك الباقي</span></h1>
+      <p class="sub">مشروع توعوي لترشيد استهلاك المياه، يبدأ من قارورة الماء اللي في يدك.</p>
+      <div class="cta">
+        <a class="btn g" href="#size">ابدأ الرحلة</a>
+        <a class="btn o" href="https://www.instagram.com/m.nuva0/" target="_blank" rel="noopener">تابعنا على إنستغرام</a>
+      </div>
+      <div class="partners">
+        <span class="pl"><img src="img/kau.webp" alt="شعار جامعة الملك عبدالعزيز"></span>
+        <span class="pl"><img src="img/nova.webp" alt="شعار مياه نوفا"></span>
+        <small>جامعة الملك عبدالعزيز · كلية الاتصال والإعلام<br>بالتعاون مع مياه نوفا</small>
+      </div>
+    </div>
+    <div class="bottle" aria-hidden="true">
+      <svg viewBox="0 0 300 500">
+        <defs>
+          <clipPath id="bc"><path d="M118 20h64v40c0 14 52 34 52 84v300c0 22-16 38-38 38H104c-22 0-38-16-38-38V144c0-50 52-70 52-84z"/></clipPath>
+          <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#96D7F5"/><stop offset="1" stop-color="#3a7fd6"/></linearGradient>
+          <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+        </defs>
+        <ellipse cx="150" cy="488" rx="96" ry="10" fill="#000" opacity=".25"/>
+        <g clip-path="url(#bc)">
+          <rect x="0" y="0" width="300" height="500" fill="#ffffff" opacity=".12"/>
+          <g class="wave"><path d="M0 210 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V500 H0z" fill="url(#wg)"/></g>
+          <rect x="66" y="0" width="40" height="500" fill="#fff" opacity=".18"/>
+        </g>
+        <path d="M118 20h64v40c0 14 52 34 52 84v300c0 22-16 38-38 38H104c-22 0-38-16-38-38V144c0-50 52-70 52-84z" fill="url(#gl)" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+        <rect x="112" y="2" width="76" height="30" rx="8" fill="#4C9E38"/>
+        <rect x="112" y="24" width="76" height="8" fill="#2F6E22"/>
+        <rect x="70" y="250" width="160" height="128" rx="14" fill="#fff"/>
+        <image href="img/logo.webp" x="96" y="256" width="108" height="116"/>
+        <circle cx="250" cy="100" r="6" fill="#96D7F5"/><circle cx="40" cy="170" r="9" fill="#96D7F5" opacity=".6"/><circle cx="262" cy="300" r="4" fill="#fff" opacity=".7"/>
+      </svg>
+    </div>
+  </div></div>
+  <svg class="wedge" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C180 0 330 60 520 28 C700 0 860 52 1000 22 V60 H0z" fill="var(--bg)"/></svg>
+</header>
+
+<section class="band" id="about"><div class="in about">
+  <div>
+    <h2>من نحن</h2>
+    <p class="lead">نحن طلاب من قسم الاتصال التسويقي في كلية الاتصال والإعلام بجامعة الملك عبدالعزيز. اشتغلنا على مشروع توعوي بالتعاون مع مياه نوفا، نحاول فيه نقل الحفاظ على الماء من كلام نعرفه إلى عادة نمارسها كل يوم.</p>
+    <p class="lead">بدأنا باستبيان شارك فيه 78 شخصاً لنفهم عاداتهم، ثم بنينا رسائلنا على ما وجدناه.</p>
+  </div>
+  <div class="idea">
+    <h3>فكرتنا في جملة</h3>
+    <q>خذ حاجتك واترك الباقي لغيرك وللأجيال القادمة</q>
+    <p class="yr">ضمن السياق الوطني لعام الماء 2027</p>
+  </div>
+</div></section>
+
+<section class="axes" id="axes">
+  <div class="ax a"><span class="k">المحور الأول</span><h2>كل قطرة تفرق</h2><p>القطرة اللي تبقى في القارورة تبدو قليلة، لكن العادات الصغيرة يتراكم أثرها يوماً بعد يوم. لا تستهن بآخر القارورة.</p></div>
+  <div class="ax b"><span class="k">المحور الثاني</span><h2>على قد الحاجة</h2><p>خذ الكمية اللي تكفيك فقط، واختر الحجم المناسب لموقفك، وخلّ الباقي لغيرك ولأجيال المستقبل.</p></div>
+</section>
+
+<section class="band" id="size"><div class="in">
+  <h2>خذ الحجم اللي يكفيك</h2>
+  <p class="lead">اختر موقفك، ونقترح لك القارورة المناسبة حتى ما يتبقى ماء يُرمى.</p>
+  <div class="pick">
+    <div class="chips" role="group" aria-label="اختر موقفك" id="chips"></div>
+    <div class="res" aria-live="polite"><div class="fig2" id="fig"></div><div><b id="rt"></b><p id="rd"></p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="left" style="background:var(--soft)"><div class="in">
+  <h2>الماء المتبقي… ما له فائدة؟</h2>
+  <p class="lead">بلى، له فائدة. قبل ما تسكب آخر القارورة في المغسلة، جرّب واحدة من هذي:</p>
+  <div class="tips" id="tips"></div>
+  <div class="better"><strong>والأفضل: ما يتبقى شيء</strong><span>اكتب اسمك على قارورتك</span><span>صب في كوب على قدك</span><span>ابدأ بالحجم الصغير</span></div>
+</div></section>
+
+<section class="band jr" id="journey"><div class="in">
+  <h2>من الأرض إلى يدك</h2>
+  <p class="lead" style="color:#cfe0ff">قبل ما توصلك القارورة، تمر برحلة طويلة:</p>
+  <div class="route" id="route"></div>
+  <p class="end">لما ترمي نص القارورة، ما تضيع الماء بس، <b>تضيع معه الجهد والوقت والطاقة اللي صُرفت عليه في كل مرحلة.</b></p>
+</div></section>
+
+<section class="band" id="numbers"><div class="in">
+  <h2>ماذا قال المشاركون؟</h2>
+  <p class="lead">أبرز نتائج استبيان المشروع قبل الإطلاق.</p>
+  <div class="nums" id="nums"></div>
+  <p class="src">المصدر: استبيان المشروع الإلكتروني، 29 و30 نوفمبر 2026، 78 استجابة، <span dir="ltr">70.5%</span> منهم بعمر 18 إلى 24 سنة.</p>
+</div></section>
+
+<section class="band" id="posts" style="background:var(--soft)"><div class="in">
+  <div class="ghead"><div><h2>من منشوراتنا</h2><p class="lead">محتوى تعليمي ننشره على إنستغرام.</p></div>
+    <div class="gbtns"><button class="gbtn" id="gp" aria-label="السابق">→</button><button class="gbtn" id="gn" aria-label="التالي">←</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="معرض المنشورات"></div>
+</div></section>
+
+<section class="band" id="team"><div class="in">
+  <h2>فريق المشروع</h2>
+  <div class="team" id="tm"></div>
+</div></section>
+
+<section class="band follow">
+  <h2>كن جزءاً منا</h2>
+  <p>تابع الحساب، وشارك المنشورات مع أصحابك، وطبّق نصيحة وصوّرها مع منشن <span class="handle">@m.nuva0</span></p>
+  <a class="btn g" href="https://www.instagram.com/m.nuva0/" target="_blank" rel="noopener">إنستغرام <span class="handle">@m.nuva0</span></a>
+</section>
+
+<footer><div class="in">
+  <div>جامعة الملك عبدالعزيز · كلية الاتصال والإعلام · قسم الاتصال التسويقي<br>مشروع «خذ حاجتك واترك الباقي» بالتعاون مع مياه نوفا</div>
+  <div class="logos"><span><img src="img/kau.webp" alt="جامعة الملك عبدالعزيز"></span><span><img src="img/nova.webp" alt="مياه نوفا"></span></div>
+</div></footer>
+
+<script>
+{
+const ic={
+ lec:'<path d="M4 8l12-5 12 5-12 5z" fill="currentColor"/><path d="M9 11v6c0 2 3 4 7 4s7-2 7-4v-6" fill="none" stroke="currentColor" stroke-width="2.5"/>',
+ run:'<circle cx="19" cy="5" r="3" fill="currentColor"/><path d="M8 28l5-9 5 3v6M13 19l2-8 6 3 4-2M15 11l-6 1-3 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+ meet:'<circle cx="16" cy="9" r="4" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor" opacity=".7"/><circle cx="26" cy="12" r="3" fill="currentColor" opacity=".7"/><path d="M8 26c0-5 4-9 8-9s8 4 8 9z" fill="currentColor"/>',
+ home:'<path d="M4 15L16 5l12 10v13H4z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="13" y="19" width="6" height="9" fill="currentColor"/>'
+};
+const B=(x,h,w)=>{const y=210-h,n=w*.32;return `<g><rect x="${x-n/2}" y="${y-12}" width="${n}" height="12" rx="3" fill="#4C9E38"/><path d="M${x-n/2} ${y}h${n}c0 ${h*.12} ${w*.34} ${h*.12} ${w*.34} ${h*.3}V${208}H${x-w/2}V${y+h*.3}c0-${h*.18} ${w*.34}-${h*.18} ${w*.34}-${h*.3}z" fill="#96D7F5" stroke="#1D4499" stroke-width="3"/><rect x="${x-w/2+3}" y="${y+h*.55}" width="${w-6}" height="${h*.2}" fill="#fff" opacity=".85"/></g>`};
+const cup='<path d="M118 160h34l-4 48h-26z" fill="#fff" stroke="#1D4499" stroke-width="3"/><path d="M121 176h28l-2 30h-24z" fill="#96D7F5"/>';
+const gal='<rect x="22" y="70" width="86" height="138" rx="16" fill="#96D7F5" stroke="#1D4499" stroke-width="3"/><rect x="48" y="44" width="34" height="28" rx="6" fill="#4C9E38"/><rect x="30" y="120" width="70" height="30" fill="#fff" opacity=".85"/>';
+const S=[
+ {k:'lec',t:'محاضرة أو مشوار قصير',r:'القارورة الصغيرة',d:'تكفيك وتخلّصها كاملة قبل ما تنساها.',g:B(75,110,60)},
+ {k:'run',t:'تمرين أو يوم طويل',r:'الحجم الأكبر',d:'وخلّها معك لين تخلص، لا تتركها في منتصف الطريق.',g:B(75,190,96)},
+ {k:'meet',t:'اجتماع أو مناسبة',r:'قوارير صغيرة لكل شخص',d:'بدل القوارير الكبيرة اللي تنترك نصها على الطاولة.',g:B(35,90,46)+B(78,90,46)+B(121,90,46)},
+ {k:'home',t:'البيت والمكتب',r:'جالون مع كوب خاص لك',d:'كوب واحد لك طول اليوم، تصب فيه على قدك.',g:gal+cup}
+];
+const chips=document.getElementById('chips'),fig=document.getElementById('fig'),rt=document.getElementById('rt'),rd=document.getElementById('rd');
+chips.innerHTML=S.map((s,i)=>`<button class="chip" id="c${i}" data-i="${i}" aria-pressed="false"><svg viewBox="0 0 32 32">${ic[s.k]}</svg>${s.t}</button>`).join('');
+const pick=i=>{const s=S[i];chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));fig.innerHTML=`<svg viewBox="0 0 160 214" preserveAspectRatio="xMidYMax meet">${s.g}</svg>`;rt.textContent=s.r;rd.textContent=s.d};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.i)});
+pick(0);
+
+const T=[
+ ['اسقِ فيه نبتة','نبتة البيت أو المكتب أولى فيه من المغسلة.','<path d="M27 50V28" stroke="#2F6E22" stroke-width="4"/><path d="M27 32c-14 0-20-10-20-20 14 0 20 8 20 20zM27 28c0-12 8-20 20-20 0 12-8 20-20 20z" fill="#4C9E38"/><path d="M14 44h26l-4 10H18z" fill="#1D4499"/>'],
+ ['اتركه للطيور والقطط','صبّه في إناء صغير بمكان مظلل.','<ellipse cx="27" cy="42" rx="20" ry="7" fill="#1D4499"/><ellipse cx="27" cy="39" rx="16" ry="4" fill="#96D7F5"/><path d="M30 20c0-6 6-8 10-6l6-2-4 5c0 8-6 13-14 13h-8l4-5c-4-1-6-4-6-7 5 2 8 2 12 2z" fill="#4C9E38"/>'],
+ ['ارجع له بعدين','سكّر القارورة وخلّها معك وكمّلها لاحقاً.','<rect x="18" y="14" width="18" height="38" rx="6" fill="#96D7F5" stroke="#1D4499" stroke-width="3"/><rect x="21" y="6" width="12" height="8" rx="2" fill="#4C9E38"/><circle cx="40" cy="40" r="10" fill="#fff" stroke="#1D4499" stroke-width="3"/><path d="M40 34v6l4 3" stroke="#1D4499" stroke-width="3" fill="none"/>'],
+ ['استخدمه في تنظيف بسيط','لمسح الغبار أو تنظيف سريع بدل ماء جديد.','<rect x="10" y="30" width="34" height="18" rx="6" fill="#4C9E38"/><path d="M14 30c2-10 8-16 13-16s11 6 13 16" fill="none" stroke="#1D4499" stroke-width="3"/><circle cx="44" cy="16" r="4" fill="#96D7F5"/><circle cx="50" cy="26" r="3" fill="#96D7F5"/>']
+];
+document.getElementById('tips').innerHTML=T.map(t=>`<div class="tip"><svg viewBox="0 0 56 56">${t[2]}</svg><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+
+const R=[
+ ['المصدر','الماء يبدأ من مصدره الطبيعي.','<path d="M6 40c8-4 14-4 22 0s14 4 22 0" stroke="#1D4499" stroke-width="4" fill="none"/><path d="M28 8c0 0-10 12-10 19a10 10 0 0 0 20 0c0-7-10-19-10-19z" fill="#96D7F5" stroke="#1D4499" stroke-width="3"/>'],
+ ['المعالجة والفحص','يُعالَج ويُفحص قبل التعبئة.','<circle cx="24" cy="24" r="12" fill="none" stroke="#1D4499" stroke-width="4"/><path d="M33 33l11 11" stroke="#1D4499" stroke-width="5" stroke-linecap="round"/><path d="M18 24l4 4 8-8" stroke="#4C9E38" stroke-width="4" fill="none"/>'],
+ ['التعبئة','يُعبّأ في قوارير وتُغلق بإحكام.','<rect x="18" y="16" width="20" height="34" rx="6" fill="#96D7F5" stroke="#1D4499" stroke-width="3"/><rect x="21" y="6" width="14" height="10" rx="2" fill="#4C9E38"/>'],
+ ['النقل والتوزيع','يُنقل للمتاجر لين يوصل ليدك.','<rect x="4" y="18" width="30" height="20" rx="3" fill="#1D4499"/><path d="M34 24h10l6 8v6H34z" fill="#4C9E38"/><circle cx="14" cy="42" r="5" fill="#0E2A66" stroke="#fff" stroke-width="2"/><circle cx="42" cy="42" r="5" fill="#0E2A66" stroke="#fff" stroke-width="2"/>']
+];
+document.getElementById('route').innerHTML=R.map(r=>`<div class="st"><div class="dot"><svg viewBox="0 0 56 56">${r[2]}</svg></div><div><h3>${r[0]}</h3><p>${r[1]}</p></div></div>`).join('');
+
+const N=[[97.4,'يرون أن الإسراف في المياه مشكلة تستدعي تغيير السلوك اليومي (76 من 78).'],[92.3,'يتوقعون أثراً متوسطاً أو كبيراً للتوعية الرقمية في تغيير السلوك (72 من 78).'],[23.1,'يرون أن أخذ كمية أكبر من الحاجة من أبرز أسباب هدر الماء.']];
+document.getElementById('nums').innerHTML=N.map(n=>`<div class="num"><div class="v">${n[0]}%</div><div class="meter"><i style="width:${n[0]}%"></i></div><p>${n[1]}</p></div>`).join('');
+
+const P=[['خذ الحجم اللي يكفيك',1],['الماء المتبقي ما له فائدة؟',2],['من الأرض إلى يدك',3]];
+document.getElementById('gal').innerHTML=P.flatMap(p=>[1,2,3,4].map(k=>`<figure><img loading="lazy" src="img/p${p[1]}_${k}.jpg" alt="${p[0]}، الشريحة ${k}"><figcaption>${p[0]} · ${k} من 4</figcaption></figure>`)).join('');
+const g=document.getElementById('gal'),step=()=>g.querySelector('figure').offsetWidth+16;
+document.getElementById('gn').addEventListener('click',()=>g.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('gp').addEventListener('click',()=>g.scrollBy({left:step(),behavior:'smooth'}));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();g.scrollBy({left:-step(),behavior:'smooth'})}if(e.key==='ArrowRight'){e.preventDefault();g.scrollBy({left:step(),behavior:'smooth'})}});
+
+const M=['محمد علي القرني','محمد ناصر الجدعاني','عمار أحمد بامقابل','ياسر أحمد الشيخ'];
+document.getElementById('tm').innerHTML=M.map(m=>`<div class="mem"><div class="av">${m[0]}</div><b>${m}</b></div>`).join('');
+}
+</script>
+</body>
+</html>
